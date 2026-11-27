@@ -47,6 +47,13 @@ A game repository needs:
         id-token: write
   ```
 
+## Saves
+
+A cart whose header asks for a SaveKey / AtariVox (byte 58, bit 1) gets one
+on the second joystick port (`src/js/prosystem/SaveKey.js`, a 24LC256 as in
+the a7800 fork). Its 32K are kept in the browser's localStorage
+(`js7800.savekey`), one SaveKey for every game, as a real one would be.
+
 ## kona
 
 `player/publish.sh GAME_REPO...` builds each game's last commit in a clean

@@ -28,6 +28,7 @@ import * as Region from "./Region.js"
 import * as Sound from "./Sound.js"
 import * as Pokey from "./Pokey.js"
 import * as AstroMath from "./AstroMath.js"
+import * as SaveKey from "./SaveKey.js"
 import * as Xm from "./Xm.js"
 import * as Memory from "./Memory.js"
 import * as Cartridge from "./Cartridge.js"
@@ -122,6 +123,7 @@ function prosystem_Reset(postResetCallback) {
     Pokey.Reset();
     pokey1.Reset();
     AstroMath.Reset();
+    SaveKey.Reset();
     Xm.Reset();
 
     Memory.Reset();

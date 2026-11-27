@@ -89,6 +89,8 @@ var cartridge_pokey450 = false;
 // $0420-$043F (header bytes 59-61 = "ACM")
 var cartridge_pokey440 = false;
 var cartridge_mathunit = false;
+// a SaveKey / AtariVox on the second joystick port (header byte 58 bit 1)
+var cartridge_savekey = false;
 //byte cartridge_controller[2] = {1, 1};
 var cartridge_controller = [1, 1];
 //byte cartridge_bank;
@@ -292,7 +294,10 @@ function cartridge_ReadHeader(header) {
   cartridge_size |= header[51] << 8;
   cartridge_size |= header[52];
 
-  if (header[53] == 0) {
+  // Bit 2 of byte 53 is the AstroCart's second POKEY ($0440), not part of
+  // the cart's type: a banked cart with it must still read as SuperGame.
+  var type53 = header[53] & ~0x04;
+  if (type53 == 0) {
     if (cartridge_size > 131072) {
       cartridge_type = CARTRIDGE_TYPE_SUPERCART_LARGE;
     }
@@ -310,11 +315,11 @@ function cartridge_ReadHeader(header) {
     }
   }
   else {
-    if (header[53] & 0x02) /* raz, updated */
+    if (type53 & 0x02) /* raz, updated */
        cartridge_type = CARTRIDGE_TYPE_ABSOLUTE;
-    else if (header[53] & 0x01) /* raz, updated */
+    else if (type53 & 0x01) /* raz, updated */
        cartridge_type = CARTRIDGE_TYPE_ACTIVISION;
-    else if (header[53] == 16)
+    else if (type53 == 16)
        cartridge_type = CARTRIDGE_TYPE_SOUPER;
     else
        cartridge_type = CARTRIDGE_TYPE_NORMAL;
@@ -326,6 +331,10 @@ function cartridge_ReadHeader(header) {
   cartridge_pokey800 = (header[53] & 0x80) ? true : false;
   cartridge_pokey440 = (header[53] & 0x04) ? true : false;
   cartridge_mathunit = header[59] == 0x41 && header[60] == 0x43 && header[61] == 0x4D;
+  cartridge_savekey = (header[58] & 0x02) ? true : false;
+  if (cartridge_savekey) {
+    console.log("  SaveKey on the second joystick port");
+  }
   if (cartridge_mathunit) {
     console.log("  AstroCart math unit at $0420-$043F");
   }
@@ -905,6 +914,7 @@ function cartridge_Release() {
     cartridge_pokey800 = 0;
     cartridge_pokey440 = false;
     cartridge_mathunit = false;
+    cartridge_savekey = false;
     cartridge_xm = false;
     // Default to joysticks
     //memset(cartridge_controller, 1, sizeof(cartridge_controller));
@@ -1021,6 +1031,10 @@ function IsPokey440Enabled() {
 
 function IsMathUnit() {
   return cartridge_mathunit;
+}
+
+function IsSaveKey() {
+  return cartridge_savekey;
 }
 
 function IsPokey800Enabled() {
@@ -1258,6 +1272,7 @@ export {
   IsPokey800Enabled,
   IsPokey440Enabled,
   IsMathUnit,
+  IsSaveKey,
   IsPokeyWriteOnly,
   IsXmEnabled,
   IsSwapButtons,

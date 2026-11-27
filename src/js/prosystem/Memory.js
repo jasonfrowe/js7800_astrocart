@@ -26,6 +26,7 @@
 import * as Xm from "./Xm.js"
 import * as Pokey from "./Pokey.js"
 import * as AstroMath from "./AstroMath.js"
+import * as SaveKey from "./SaveKey.js"
 import * as Cartridge from "./Cartridge.js"
 import * as Riot from "./Riot.js"
 import * as Tia from "./Tia.js"
@@ -66,6 +67,7 @@ var MSTAT = 40;
 // banksets changes
 var DPPH  = 44;
 var SWCHA = 640;
+var CTLSWA = 641;
 var SWCHB = 642;
 var INTIM = 644;
 var INTFLG = 645;
@@ -98,6 +100,7 @@ var cartridge_pokey = false;
 var cartridge_pokey450 = false;
 var cartridge_pokey440 = false;   // AstroCart second POKEY ($0440-$044F)
 var cartridge_mathunit = false;   // AstroCart math unit ($0420-$043F)
+var cartridge_savekey = false;    // a SaveKey on the second joystick port
 var pokey1 = Pokey.pokey1;
 
 // banksets changes
@@ -232,6 +235,11 @@ function _memory_Read(address) {
   }
   if (cartridge_pokey440 && address >= 0x0440 && address < 0x0450) {
     return pokey1.GetRegister(0x4000 + (address - 0x0440));
+  }
+  // SaveKey: port 2's pins read live (SWCHA is otherwise set once a frame)
+  if (cartridge_savekey && address == SWCHA) {
+    return (memory_ram[SWCHA] & 0xF0) |
+      SaveKey.Read(((~memory_ram[CTLSWA]) | Riot.GetDRA()) & 0x0F);
   }
 
   // banksets changes (pokey@800)
@@ -476,6 +484,11 @@ function memory_Write(address, data) {
 
         case SWCHA:
           riot_SetDRA(data);
+          if (cartridge_savekey) SaveKey.Pins(((~memory_ram[CTLSWA]) | data) & 0x0F);
+          break;
+        case CTLSWA:
+          memory_ram[CTLSWA] = data;
+          if (cartridge_savekey) SaveKey.Pins(((~data) | Riot.GetDRA()) & 0x0F);
           break;
         case TIM1T:
         case TIM1T | 0x8:
@@ -614,6 +627,7 @@ function OnCartridgeLoaded() {
   cartridge_pokey450 = Cartridge.IsPokey450Enabled();
   cartridge_pokey440 = Cartridge.IsPokey440Enabled();
   cartridge_mathunit = Cartridge.IsMathUnit();
+  cartridge_savekey = Cartridge.IsSaveKey();
   cartridge_pokey800 = Cartridge.IsPokey800Enabled();
   cartridge_xm = Cartridge.IsXmEnabled();
   cartridge_flags = Cartridge.GetFlags();
