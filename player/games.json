@@ -1,5 +1,26 @@
 [
   {
+    "slug": "sonar",
+    "title": "Sonar 7800",
+    "blurb": "A small submarine in pitch-black caves: every ping lights the walls and the hidden prizes for a moment, and tells the red sub hunting you roughly where you are. Built for the AstroCart's math unit.",
+    "repo": "https://github.com/jasonfrowe/Sonar_7800",
+    "image": "screen.png"
+  },
+  {
+    "slug": "myac",
+    "title": "Man Yells at Cloud",
+    "blurb": "A story game: punch cards at NimbusWorks by day, break the broken Pong clones on the homebrew forum by night, and yell at a very patient cloud.",
+    "repo": "https://github.com/jasonfrowe/Man_Yells_At_Cloud_7800",
+    "image": "screen.png"
+  },
+  {
+    "slug": "cosmicarc2",
+    "title": "Cosmic Arc II",
+    "blurb": "Poach rare creatures across a dying star cluster: chart a new 64-sector galaxy, beam creatures off doomed worlds, fight off raiders and gunships, and trade at eleven starports. Voyages are saved in the browser.",
+    "repo": "https://github.com/jasonfrowe/Cosmic_Arc_II_7800",
+    "image": "screen.png"
+  },
+  {
     "slug": "pinball",
     "title": "Super Mega Pinball 7800",
     "blurb": "A pinball table with real flipper physics, a wire ramp, drop targets and three-ball multiball, with music on two POKEY chips.",
