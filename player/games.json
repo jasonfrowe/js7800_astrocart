@@ -9,7 +9,7 @@
   {
     "slug": "sheepdog",
     "title": "Sheepdog 7800",
-    "blurb": "You're a border collie with 24 sheep, each one following the flocking rules every frame. Bark, crouch and run them into the pen against the clock, while the two-POKEY music builds as the pen fills. Built for the AstroCart's math unit (in development).",
+    "blurb": "You're a border collie with 24 sheep, each one following the flocking rules every frame. Run, bark and crouch them into the paddock against the clock, on five fields from a quiet meadow to a storm with a hiker, a crow, a wolf and two stubborn rams. Built for the AstroCart's math unit (in development).",
     "repo": "https://github.com/jasonfrowe/Sheepdog_7800",
     "image": "screen.png"
   },
