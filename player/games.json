@@ -7,6 +7,13 @@
     "image": "screen.png"
   },
   {
+    "slug": "sheepdog",
+    "title": "Sheepdog 7800",
+    "blurb": "You're a border collie with 24 sheep, each one following the flocking rules every frame. Bark, crouch and run them into the pen against the clock, while the two-POKEY music builds as the pen fills. Built for the AstroCart's math unit (in development).",
+    "repo": "https://github.com/jasonfrowe/Sheepdog_7800",
+    "image": "screen.png"
+  },
+  {
     "slug": "myac",
     "title": "Man Yells at Cloud",
     "blurb": "A story game: punch cards at NimbusWorks by day, break the broken Pong clones on the homebrew forum by night, and yell at a very patient cloud.",
